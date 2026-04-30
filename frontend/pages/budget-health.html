@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>预算与健康建议</title>
+  <link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">衡</div>
+        <div class="brand-copy">
+          <h2>预算与健康建议</h2>
+          <p>在消费可控的同时，把饮食结构也纳入考虑</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="../student.html">学生端</a>
+        <a class="nav-link" href="./today-recommend.html">今日推荐</a>
+        <a class="nav-link" href="./personal-report.html">消费报告</a>
+        <a class="nav-link is-active" href="./budget-health.html">预算健康</a>
+      </nav>
+    </header>
+
+    <section class="page-grid">
+      <section class="panel span-12">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">预算与健康指标</h2>
+            <p class="panel-subtitle">展示预算消耗、蔬菜摄入比例、健康选择率和饮品结构。</p>
+          </div>
+        </div>
+        <div id="budgetMetrics"></div>
+      </section>
+
+      <section class="panel span-7">
+        <div class="highlight-block">
+          <h3>本月预算追踪</h3>
+          <p id="budgetSummary"></p>
+          <div class="kpi-strip">
+            <span class="kpi-pill" id="budgetPill1"></span>
+            <span class="kpi-pill" id="budgetPill2"></span>
+            <span class="kpi-pill" id="budgetPill3"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel span-5">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">优化建议</h2>
+            <p class="panel-subtitle">预算控制和健康饮食的综合建议。</p>
+          </div>
+        </div>
+        <div id="budgetSuggestions"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/api.js"></script>
+  <script>
+    (async () => {
+      const data = await getBudgetHealth("S001");
+      renderMetricGrid("budgetMetrics", [
+        { label: "本月预算", value: formatCurrency(data.budget), note: "可按月调整" },
+        { label: "已消费", value: formatCurrency(data.spent), note: `预算剩余 ${formatCurrency(data.budget - data.spent)}` },
+        { label: "健康选择率", value: formatPercent(data.healthyChoiceRate), note: "轻食和汤类正在提升" },
+        { label: "含糖饮品占比", value: formatPercent(data.sugaryDrinkRate), note: "建议继续控制" }
+      ]);
+      byId("budgetSummary").textContent = `当前你已使用本月预算的 ${data.spent / data.budget * 100}% 左右，整体处于可控区间。`;
+      byId("budgetPill1").textContent = `蔬菜摄入 ${data.vegRate}%`;
+      byId("budgetPill2").textContent = `健康选择 ${data.healthyChoiceRate}%`;
+      byId("budgetPill3").textContent = `饮品占比 ${data.sugaryDrinkRate}%`;
+      renderBulletList("budgetSuggestions", data.suggestions);
+    })();
+  </script>
+</body>
+</html>

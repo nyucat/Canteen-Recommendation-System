@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学生端首页</title>
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/student.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">学</div>
+        <div class="brand-copy">
+          <h2 id="studentGreeting">欢迎来到学生端</h2>
+          <p>围绕“今天吃什么”和“这个月花得怎么样”展开的轻量化决策界面</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="./index.html">首页</a>
+        <a class="nav-link is-active" href="./student.html">学生端</a>
+        <a class="nav-link" href="./admin.html">管理端</a>
+        <a class="nav-link" href="./dashboard.html">总看板</a>
+        <a class="nav-link" href="./login.html">切换账号</a>
+      </nav>
+    </header>
+
+    <section class="hero student-hero">
+      <h1>更快选菜，也更懂自己的消费习惯</h1>
+      <p>这里聚合了今日推荐、消费报告、预算与健康建议、菜品反馈四类功能，适合从学生真实用餐场景出发完成课程演示。</p>
+      <div class="quick-links" style="margin-top:20px;">
+        <a class="chip-link" href="./pages/today-recommend.html">今日推荐</a>
+        <a class="chip-link" href="./pages/personal-report.html">消费报告</a>
+        <a class="chip-link" href="./pages/budget-health.html">预算健康</a>
+        <a class="chip-link" href="./pages/dish-feedback.html">评分反馈</a>
+      </div>
+    </section>
+
+    <section class="page-grid">
+      <section class="panel span-12">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">我的概览</h2>
+            <p class="panel-subtitle">从消费金额、客单价、预算进度和健康选择率四个角度快速感知本月状态。</p>
+          </div>
+        </div>
+        <div id="studentMetrics"></div>
+      </section>
+
+      <section class="panel span-7">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">今日优先推荐</h2>
+            <p class="panel-subtitle">综合预算、时段、口味和近期热度给出的推荐样例。</p>
+          </div>
+        </div>
+        <div id="studentRecommendCards"></div>
+      </section>
+
+      <section class="panel span-5">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">本周提醒</h2>
+            <p class="panel-subtitle">预算和健康建议会在这里集中提示。</p>
+          </div>
+        </div>
+        <div id="studentTips"></div>
+      </section>
+
+      <section class="panel span-12">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">功能入口</h2>
+            <p class="panel-subtitle">每个模块都对应 README 中的一个前端子页面。</p>
+          </div>
+        </div>
+        <div id="studentModules"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/student.js"></script>
+</body>
+</html>

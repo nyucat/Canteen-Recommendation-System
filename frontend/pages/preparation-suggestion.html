@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>备餐建议</title>
+  <link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">备</div>
+        <div class="brand-copy">
+          <h2>备餐建议</h2>
+          <p>把销量预测结果转化为备餐数量、风险等级和建议动作</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="../admin.html">管理端</a>
+        <a class="nav-link" href="./sales-prediction.html">销量预测</a>
+        <a class="nav-link is-active" href="./preparation-suggestion.html">备餐建议</a>
+      </nav>
+    </header>
+
+    <section class="page-grid">
+      <section class="panel span-12">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">建议明细</h2>
+            <p class="panel-subtitle">适合和预测页配套展示“增加备餐 / 保持供应 / 减少备餐”等动作。</p>
+          </div>
+        </div>
+        <p id="preparationStatus" class="status"></p>
+        <div id="preparationTable"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/prediction.js"></script>
+  <script>initPreparationPage();</script>
+</body>
+</html>

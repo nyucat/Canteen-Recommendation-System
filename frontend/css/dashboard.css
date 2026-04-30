@@ -1,0 +1,7 @@
+.dashboard-hero {
+  background: linear-gradient(135deg, #19313a 0%, #0d7a72 52%, #e9b44c 140%);
+}
+
+.dashboard-focus {
+  min-height: 280px;
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理端首页</title>
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/admin.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">管</div>
+        <div class="brand-copy">
+          <h2 id="adminGreeting">欢迎来到管理端</h2>
+          <p>从经营数据、菜品结构、用户画像和销量预测角度做运营决策</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="./index.html">首页</a>
+        <a class="nav-link" href="./student.html">学生端</a>
+        <a class="nav-link is-active" href="./admin.html">管理端</a>
+        <a class="nav-link" href="./dashboard.html">总看板</a>
+        <a class="nav-link" href="./login.html">切换账号</a>
+      </nav>
+    </header>
+
+    <section class="hero admin-hero">
+      <h1>把食堂运营动作建立在数据证据上</h1>
+      <p>管理端聚合经营看板、菜品分析、时段分析、关联规则、用户聚类、销量预测和备餐建议，用于展示“分析到决策”的完整闭环。</p>
+      <div class="quick-links" style="margin-top:20px;">
+        <a class="chip-link" href="./pages/business-dashboard.html">经营看板</a>
+        <a class="chip-link" href="./pages/dish-analysis.html">菜品分析</a>
+        <a class="chip-link" href="./pages/time-analysis.html">时段分析</a>
+        <a class="chip-link" href="./pages/association-analysis.html">关联规则</a>
+        <a class="chip-link" href="./pages/user-cluster.html">用户聚类</a>
+        <a class="chip-link" href="./pages/sales-prediction.html">销量预测</a>
+        <a class="chip-link" href="./pages/preparation-suggestion.html">备餐建议</a>
+      </div>
+    </section>
+
+    <section class="page-grid">
+      <section class="panel span-12">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">全局指标</h2>
+            <p class="panel-subtitle">适合在管理端首页放置总销售、订单量、覆盖人数与满意度。</p>
+          </div>
+        </div>
+        <div id="adminMetrics"></div>
+      </section>
+
+      <section class="panel span-8">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">模块导航</h2>
+            <p class="panel-subtitle">从描述性分析到预测建议，按使用顺序安排页面入口。</p>
+          </div>
+        </div>
+        <div id="adminModules"></div>
+      </section>
+
+      <section class="panel span-4">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">今日运营结论</h2>
+            <p class="panel-subtitle">把复杂分析收束成几个能执行的动作。</p>
+          </div>
+        </div>
+        <div id="adminInsights"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+</html>

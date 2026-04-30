@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>消费时段分析</title>
+  <link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">时</div>
+        <div class="brand-copy">
+          <h2>消费时段分析</h2>
+          <p>识别高峰窗口、排队压力与不同时间段的菜品结构</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="../admin.html">管理端</a>
+        <a class="nav-link is-active" href="./time-analysis.html">时段分析</a>
+        <a class="nav-link" href="./sales-prediction.html">销量预测</a>
+      </nav>
+    </header>
+
+    <section class="page-grid">
+      <section class="panel span-7">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">时段占比</h2>
+            <p class="panel-subtitle">午餐高峰通常最集中，适合作为流量分析主视图。</p>
+          </div>
+        </div>
+        <div id="timeLegend"></div>
+      </section>
+
+      <section class="panel span-5">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">运营建议</h2>
+            <p class="panel-subtitle">从高峰分析直接给到排班和备货动作。</p>
+          </div>
+        </div>
+        <div id="timeSuggestions"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/charts.js"></script>
+  <script>
+    (async () => {
+      const data = await getTimeAnalysis();
+      renderLegendList("timeLegend", data.periods, "name", "value", (value) => `${value}%`);
+      renderBulletList("timeSuggestions", data.suggestions);
+    })();
+  </script>
+</body>
+</html>

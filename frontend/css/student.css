@@ -1,0 +1,11 @@
+.student-hero {
+  background: linear-gradient(135deg, #104f58 0%, #0d7a72 55%, #f0b85a 130%);
+}
+
+.student-module {
+  min-height: 180px;
+}
+
+.student-module .button-row {
+  margin-top: 16px;
+}

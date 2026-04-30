@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>今日吃什么推荐</title>
+  <link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">荐</div>
+        <div class="brand-copy">
+          <h2>今日吃什么推荐</h2>
+          <p>结合预算、口味、时段和食堂偏好生成推荐结果</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="../student.html">学生端</a>
+        <a class="nav-link is-active" href="./today-recommend.html">今日推荐</a>
+        <a class="nav-link" href="./personal-report.html">消费报告</a>
+        <a class="nav-link" href="./budget-health.html">预算健康</a>
+      </nav>
+    </header>
+
+    <section class="page-grid">
+      <section class="panel span-4">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">筛选条件</h2>
+            <p class="panel-subtitle">模拟 README 中今日推荐接口的请求参数。</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="studentId">学生编号</label>
+            <input id="studentId" value="S001">
+          </div>
+          <div class="field">
+            <label for="budget">预算</label>
+            <input id="budget" type="number" value="15" min="5" max="50">
+          </div>
+          <div class="field">
+            <label for="taste">口味偏好</label>
+            <select id="taste">
+              <option value="微辣">微辣</option>
+              <option value="清淡">清淡</option>
+              <option value="重口">重口</option>
+              <option value="不限">不限</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mealTime">用餐时段</label>
+            <select id="mealTime">
+              <option value="午餐">午餐</option>
+              <option value="早餐">早餐</option>
+              <option value="晚餐">晚餐</option>
+              <option value="夜宵">夜宵</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column:1 / -1;">
+            <label for="canteen">食堂</label>
+            <select id="canteen">
+              <option value="一食堂">一食堂</option>
+              <option value="二食堂">二食堂</option>
+              <option value="轻食吧">轻食吧</option>
+              <option value="">全部食堂</option>
+            </select>
+          </div>
+        </div>
+        <div class="button-row" style="margin-top:20px;">
+          <button class="button-primary" id="recommendButton" type="button">生成推荐</button>
+        </div>
+        <p id="recommendStatus" class="status"></p>
+        <div id="recommendTags"></div>
+      </section>
+
+      <section class="panel span-8">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">推荐结果</h2>
+            <p class="panel-subtitle">优先展示理由清晰、适合当前场景的候选菜品。</p>
+          </div>
+        </div>
+        <div id="recommendCards"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/recommendation.js"></script>
+  <script>initTodayRecommendPage();</script>
+</body>
+</html>

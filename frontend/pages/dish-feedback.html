@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>菜品评分反馈</title>
+  <link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">评</div>
+        <div class="brand-copy">
+          <h2>菜品评分反馈</h2>
+          <p>把学生评价沉淀成食堂品质改进和满意度分析数据</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="../student.html">学生端</a>
+        <a class="nav-link" href="./today-recommend.html">今日推荐</a>
+        <a class="nav-link is-active" href="./dish-feedback.html">评分反馈</a>
+      </nav>
+    </header>
+
+    <section class="page-grid">
+      <section class="panel span-5">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">填写反馈</h2>
+            <p class="panel-subtitle">对应 README 中的 `/api/feedback/add` 接口。</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fbStudentId">学生编号</label>
+            <input id="fbStudentId" value="S001">
+          </div>
+          <div class="field">
+            <label for="fbDishName">菜品名称</label>
+            <input id="fbDishName" value="黄焖鸡米饭">
+          </div>
+          <div class="field">
+            <label for="fbTaste">口味评分</label>
+            <select id="fbTaste"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+          </div>
+          <div class="field">
+            <label for="fbPortion">分量评分</label>
+            <select id="fbPortion"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+          </div>
+          <div class="field">
+            <label for="fbPrice">价格评分</label>
+            <select id="fbPrice"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+          </div>
+          <div class="field">
+            <label for="fbService">服务评分</label>
+            <select id="fbService"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+          </div>
+          <div class="field">
+            <label for="fbRepurchase">是否愿意复购</label>
+            <select id="fbRepurchase">
+              <option value="true">愿意</option>
+              <option value="false">一般</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column:1 / -1;">
+            <label for="fbComment">评价内容</label>
+            <textarea id="fbComment" placeholder="例如：口味不错，但今天排队有点久。"></textarea>
+          </div>
+        </div>
+        <div class="button-row" style="margin-top:20px;">
+          <button class="button-primary" id="feedbackButton" type="button">提交反馈</button>
+        </div>
+        <p id="feedbackStatus" class="status"></p>
+      </section>
+
+      <section class="panel span-7">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">提交结果预览</h2>
+            <p class="panel-subtitle">用于展示前端提交后的结构化反馈摘要。</p>
+          </div>
+        </div>
+        <div id="feedbackResult" class="empty-state">提交后将在这里显示本次反馈摘要。</div>
+      </section>
+    </section>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/feedback.js"></script>
+  <script>initFeedbackPage();</script>
+</body>
+</html>

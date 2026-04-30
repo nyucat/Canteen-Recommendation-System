@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.canteen.mapper.FeedbackMapper">
+    <select id="findAll" resultType="com.canteen.entity.Feedback">
+        SELECT 1 AS id, 'S001' AS studentId, '鸡腿饭' AS dishName, 5 AS score
+    </select>
+</mapper>

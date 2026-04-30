@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>菜品销售分析</title>
+  <link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">菜</div>
+        <div class="brand-copy">
+          <h2>菜品销售分析</h2>
+          <p>关注销量、评分、复购率和潜力标签</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="../admin.html">管理端</a>
+        <a class="nav-link" href="./business-dashboard.html">经营看板</a>
+        <a class="nav-link is-active" href="./dish-analysis.html">菜品分析</a>
+      </nav>
+    </header>
+
+    <section class="page-grid">
+      <section class="panel span-12">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">菜品排行</h2>
+            <p class="panel-subtitle">适合识别招牌热销菜、口碑菜和需要观察的波动菜。</p>
+          </div>
+        </div>
+        <div id="dishTable"></div>
+      </section>
+
+      <section class="panel span-12">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">销量对比</h2>
+            <p class="panel-subtitle">按销量快速对比不同菜品的表现。</p>
+          </div>
+        </div>
+        <div id="dishChart"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/charts.js"></script>
+  <script>
+    (async () => {
+      const rows = await getDishAnalysis();
+      renderTable("dishTable", [
+        { key: "dishName", label: "菜品" },
+        { key: "sales", label: "销量" },
+        { key: "rating", label: "评分" },
+        { key: "repurchase", label: "复购率", render: (value) => `${value}%` },
+        { key: "gross", label: "销售额", render: (value) => formatCurrency(value) },
+        { key: "tag", label: "标签" }
+      ], rows);
+      renderBarChart("dishChart", rows, "sales", "dishName", (value) => `${value} 份`);
+    })();
+  </script>
+</body>
+</html>

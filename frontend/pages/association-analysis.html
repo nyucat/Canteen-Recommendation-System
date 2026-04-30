@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>菜品关联分析</title>
+  <link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">联</div>
+        <div class="brand-copy">
+          <h2>菜品关联分析</h2>
+          <p>用支持度、置信度和提升度发现适合做套餐的组合</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="../admin.html">管理端</a>
+        <a class="nav-link is-active" href="./association-analysis.html">关联分析</a>
+        <a class="nav-link" href="./dish-analysis.html">菜品分析</a>
+      </nav>
+    </header>
+
+    <section class="page-grid">
+      <section class="panel span-12">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">关联规则明细</h2>
+            <p class="panel-subtitle">适合为早餐套餐、饮品搭配和加购策略提供依据。</p>
+          </div>
+        </div>
+        <div id="associationTable"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/api.js"></script>
+  <script>
+    (async () => {
+      const rows = await getAssociationAnalysis();
+      renderTable("associationTable", [
+        { key: "antecedent", label: "前项" },
+        { key: "consequent", label: "后项" },
+        { key: "support", label: "支持度", render: (value) => formatScore(value) },
+        { key: "confidence", label: "置信度", render: (value) => formatScore(value) },
+        { key: "lift", label: "提升度", render: (value) => formatScore(value) }
+      ], rows);
+    })();
+  </script>
+</body>
+</html>

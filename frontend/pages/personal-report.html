@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的消费报告</title>
+  <link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">报</div>
+        <div class="brand-copy">
+          <h2>我的消费报告</h2>
+          <p>从金额、时段、偏好食堂和品类结构解释本月消费习惯</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="../student.html">学生端</a>
+        <a class="nav-link is-active" href="./personal-report.html">消费报告</a>
+        <a class="nav-link" href="./today-recommend.html">今日推荐</a>
+        <a class="nav-link" href="./budget-health.html">预算健康</a>
+      </nav>
+    </header>
+
+    <section class="page-grid">
+      <section class="panel span-12">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">月度概览</h2>
+            <p class="panel-subtitle">用几项最直观的指标概括你最近一个月的消费表现。</p>
+          </div>
+        </div>
+        <div id="reportMetrics"></div>
+      </section>
+
+      <section class="panel span-6">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">时段分布</h2>
+            <p class="panel-subtitle">早餐、午餐、晚餐和夜宵的消费比例。</p>
+          </div>
+        </div>
+        <div id="reportPeriodLegend"></div>
+      </section>
+
+      <section class="panel span-6">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">习惯解读</h2>
+            <p class="panel-subtitle">把统计结果翻译成更容易理解的消费画像。</p>
+          </div>
+        </div>
+        <div id="reportHabits"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/charts.js"></script>
+  <script>
+    (async () => {
+      const data = await getPersonalReport("S001");
+      renderMetricGrid("reportMetrics", [
+        { label: "本月消费", value: formatCurrency(data.monthlySpend), note: `共下单 ${data.monthlyOrders} 次` },
+        { label: "平均客单价", value: formatCurrency(data.avgOrder), note: "整体较稳定" },
+        { label: "预算使用率", value: formatPercent(data.budgetUsage), note: `常去 ${data.favoriteCanteen}` },
+        { label: "偏好品类", value: data.favoriteCategory, note: "主食型需求明显" }
+      ]);
+      renderLegendList("reportPeriodLegend", data.timeShare, "name", "value", (value) => `${value}%`);
+      renderBulletList("reportHabits", data.habits);
+    })();
+  </script>
+</body>
+</html>

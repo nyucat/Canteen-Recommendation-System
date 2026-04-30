@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>经营数据看板</title>
+  <link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">营</div>
+        <div class="brand-copy">
+          <h2>经营数据看板</h2>
+          <p>展示销售额、订单量、热门窗口和经营洞察</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="../admin.html">管理端</a>
+        <a class="nav-link is-active" href="./business-dashboard.html">经营看板</a>
+        <a class="nav-link" href="./dish-analysis.html">菜品分析</a>
+        <a class="nav-link" href="./time-analysis.html">时段分析</a>
+      </nav>
+    </header>
+
+    <section class="page-grid">
+      <section class="panel span-12">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">经营指标</h2>
+            <p class="panel-subtitle">销售、订单、客单价和满意度是看板第一层指标。</p>
+          </div>
+        </div>
+        <div id="businessMetrics"></div>
+      </section>
+
+      <section class="panel span-7">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">各食堂销售分布</h2>
+            <p class="panel-subtitle">适合放柱状图或 ECharts，这里先用轻量条形图展示。</p>
+          </div>
+        </div>
+        <div id="canteenSalesChart"></div>
+      </section>
+
+      <section class="panel span-5">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">热门窗口</h2>
+            <p class="panel-subtitle">关注高峰窗口与翻台效率。</p>
+          </div>
+        </div>
+        <div id="hotWindowCards"></div>
+      </section>
+
+      <section class="panel span-12">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">运营洞察</h2>
+            <p class="panel-subtitle">把数据翻译成可执行建议。</p>
+          </div>
+        </div>
+        <div id="businessInsights"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/charts.js"></script>
+  <script>
+    (async () => {
+      const data = await getBusinessDashboard();
+      renderMetricGrid("businessMetrics", data.metrics.map((item) => ({
+        label: item.label,
+        value: typeof item.value === "number" && item.label.includes("额") ? formatCurrency(item.value) : item.value,
+        note: item.note
+      })));
+      renderBarChart("canteenSalesChart", data.canteenSales, "value", "name", (value) => formatCurrency(value));
+      renderInfoCards("hotWindowCards", data.hotWindows.map((item) => ({
+        title: item.window,
+        description: `销售额 ${formatCurrency(item.sales)}，订单 ${item.orders} 单`,
+        extra: `<span class="tag">${item.conversion}</span>`
+      })));
+      renderBulletList("businessInsights", data.insights);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学生消费画像</title>
+  <link rel="stylesheet" href="../css/common.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">像</div>
+        <div class="brand-copy">
+          <h2>学生消费画像与聚类</h2>
+          <p>把消费习惯拆成不同群体，为推荐策略和运营活动提供依据</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="../admin.html">管理端</a>
+        <a class="nav-link is-active" href="./user-cluster.html">用户聚类</a>
+        <a class="nav-link" href="./association-analysis.html">关联分析</a>
+      </nav>
+    </header>
+
+    <section class="page-grid">
+      <section class="panel span-5">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">群体占比</h2>
+            <p class="panel-subtitle">便于看不同类型学生占总体的比例。</p>
+          </div>
+        </div>
+        <div id="clusterLegend"></div>
+      </section>
+
+      <section class="panel span-7">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">群体画像</h2>
+            <p class="panel-subtitle">每个群体附带推荐和运营策略说明。</p>
+          </div>
+        </div>
+        <div id="clusterCards"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/charts.js"></script>
+  <script>
+    (async () => {
+      const rows = await getUserClusters();
+      renderLegendList("clusterLegend", rows.map((item) => ({ name: item.cluster, value: item.ratio })), "name", "value", (value) => `${value}%`);
+      renderInfoCards("clusterCards", rows.map((item) => ({
+        title: item.cluster,
+        description: item.profile,
+        extra: `<p class="panel-subtitle">策略：${item.strategy}</p>`
+      })));
+    })();
+  </script>
+</body>
+</html>

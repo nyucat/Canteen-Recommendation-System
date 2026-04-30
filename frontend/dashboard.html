@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>系统总看板</title>
+  <link rel="stylesheet" href="./css/common.css">
+  <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">览</div>
+        <div class="brand-copy">
+          <h2>全局经营总看板</h2>
+          <p>适合后勤管理部门查看系统整体运行情况和运营指标</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link" href="./index.html">首页</a>
+        <a class="nav-link" href="./student.html">学生端</a>
+        <a class="nav-link" href="./admin.html">管理端</a>
+        <a class="nav-link is-active" href="./dashboard.html">总看板</a>
+        <a class="nav-link" href="./login.html">登录</a>
+      </nav>
+    </header>
+
+    <section class="hero dashboard-hero">
+      <h1>一屏掌握食堂运营全貌</h1>
+      <p>总看板聚合销售额、订单量、平均客单价、热门菜品、高峰时段和满意度，方便做多食堂对比和资源调配判断。</p>
+      <div class="button-row" style="margin-top:20px;">
+        <button class="button-primary" id="loadDashboard" type="button">刷新概览</button>
+      </div>
+      <p id="dashboardStatus" class="status"></p>
+    </section>
+
+    <section class="page-grid">
+      <section class="panel span-12">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">概览指标</h2>
+            <p class="panel-subtitle">对应 README 中的 `/api/dashboard/overview` 接口。</p>
+          </div>
+        </div>
+        <div id="dashboardMetrics"></div>
+      </section>
+
+      <section class="panel span-7 dashboard-focus">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">重点观察</h2>
+            <p class="panel-subtitle">把接口字段转成管理者最关心的业务句子。</p>
+          </div>
+        </div>
+        <div id="dashboardInsights"></div>
+      </section>
+
+      <section class="panel span-5">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">延伸入口</h2>
+            <p class="panel-subtitle">需要深入分析时可跳转到管理端具体页面。</p>
+          </div>
+        </div>
+        <div id="dashboardLinks"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/api.js"></script>
+  <script>
+    async function loadOverview() {
+      try {
+        setStatus("dashboardStatus", "正在加载总看板...");
+        const data = await getDashboardOverview();
+        renderMetricGrid("dashboardMetrics", [
+          { label: "总销售额", value: formatCurrency(data.totalSales), note: `热门菜品 ${data.topDish}` },
+          { label: "总订单量", value: data.orderCount, note: `高峰时段 ${data.peakPeriod}` },
+          { label: "学生覆盖数", value: data.studentCount, note: "跨食堂统计" },
+          { label: "平均客单价", value: formatCurrency(data.avgAmount), note: `满意度 ${formatPercent(data.satisfaction)}` }
+        ]);
+
+        renderBulletList("dashboardInsights", [
+          `当前样例总销售额为 ${formatCurrency(data.totalSales)}，说明项目数据已能支持经营总览展示。`,
+          `${data.topDish} 仍然是最强单品，适合作为推荐、预测和备餐模块的演示主角。`,
+          `${data.peakPeriod} 是全局最高峰时段，建议重点结合时段分析页做窗口排班。`
+        ]);
+
+        renderInfoCards("dashboardLinks", [
+          { title: "经营数据看板", description: "查看多食堂销售结构和热门窗口。", extra: '<div class="button-row"><a class="button-secondary" href="./pages/business-dashboard.html">进入页面</a></div>' },
+          { title: "销量预测", description: "跟进重点菜品未来 7 天销量波动。", extra: '<div class="button-row"><a class="button-secondary" href="./pages/sales-prediction.html">去预测</a></div>' },
+          { title: "备餐建议", description: "把预测结果转为补货与减量动作。", extra: '<div class="button-row"><a class="button-secondary" href="./pages/preparation-suggestion.html">看建议</a></div>' }
+        ]);
+        setStatus("dashboardStatus", "总看板已更新。", "success");
+      } catch (error) {
+        setStatus("dashboardStatus", `加载失败：${error.message}`, "error");
+      }
+    }
+
+    byId("loadDashboard").addEventListener("click", loadOverview);
+    loadOverview();
+  </script>
+</body>
+</html>

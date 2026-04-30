@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园食堂消费分析与推荐系统</title>
+  <link rel="stylesheet" href="./css/common.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">餐</div>
+        <div class="brand-copy">
+          <h1>校园食堂消费分析与推荐系统</h1>
+          <p>学生推荐、经营分析、销量预测与备餐建议一体化前端原型</p>
+        </div>
+      </div>
+      <nav>
+        <a class="nav-link is-active" href="./index.html">首页</a>
+        <a class="nav-link" href="./login.html">登录</a>
+        <a class="nav-link" href="./student.html">学生端</a>
+        <a class="nav-link" href="./admin.html">管理端</a>
+        <a class="nav-link" href="./dashboard.html">总看板</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>把食堂消费数据变成推荐、预测和运营决策</h1>
+      <p>按照 README 的结构，前端已拆成学生端、管理端、总看板以及 10 个分析子页面。页面默认支持演示数据展示，后续接入 Java 和 Python 接口后可平滑切换为真实结果。</p>
+      <div class="hero-actions" style="margin-top:20px;">
+        <a class="button-primary" href="./login.html">进入系统</a>
+        <a class="button-secondary" href="./dashboard.html">查看总看板</a>
+      </div>
+    </section>
+
+    <section class="page-grid">
+      <section class="panel span-12">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">系统入口</h2>
+            <p class="panel-subtitle">面向学生、食堂管理员和后勤管理部门提供不同层级的功能入口。</p>
+          </div>
+        </div>
+        <div id="entryCards"></div>
+      </section>
+
+      <section class="panel span-7">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">核心能力</h2>
+            <p class="panel-subtitle">覆盖描述性分析、诊断分析、预测分析和规范性建议。</p>
+          </div>
+        </div>
+        <div id="featureTags"></div>
+      </section>
+
+      <section class="panel span-5">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">典型业务流程</h2>
+            <p class="panel-subtitle">推荐、看板、预测三条主路径都能在当前原型中直接演示。</p>
+          </div>
+        </div>
+        <div id="homeTimeline"></div>
+      </section>
+    </section>
+
+    <p class="footer-note">建议先从 <a href="./login.html">登录页</a> 进入，再分别体验学生端与管理端的页面流转。</p>
+  </div>
+
+  <script src="./js/common.js"></script>
+  <script>
+    renderInfoCards("entryCards", [
+      { title: "学生端", description: "今日吃什么、个人消费报告、预算与健康建议、菜品评分反馈。", extra: '<div class="button-row"><a class="button-primary" href="./student.html">进入学生端</a></div>' },
+      { title: "管理端", description: "经营看板、菜品分析、时段分析、用户画像、销量预测与备餐建议。", extra: '<div class="button-row"><a class="button-primary" href="./admin.html">进入管理端</a></div>' },
+      { title: "总看板", description: "适合后勤部门快速查看全局销售额、订单量、满意度和高峰时段。", extra: '<div class="button-row"><a class="button-secondary" href="./dashboard.html">查看总览</a></div>' }
+    ]);
+
+    renderTagList("featureTags", [
+      "今日推荐", "个性化套餐", "预算提醒", "健康建议", "反馈收集",
+      "经营看板", "菜品分析", "时段分析", "关联规则", "用户聚类",
+      "销量预测", "备餐建议"
+    ]);
+
+    renderTimeline("homeTimeline", [
+      "学生登录后进入“今日吃什么”，选择预算、口味、食堂和时段，前端调用推荐接口并展示候选菜品。",
+      "管理员进入经营看板，查看总销售额、热门窗口、满意度与多食堂经营差异。",
+      "针对重点菜品触发销量预测，再根据预测结果生成备餐建议和风险提醒。"
+    ]);
+  </script>
+</body>
+</html>
