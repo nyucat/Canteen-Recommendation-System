@@ -161,7 +161,7 @@ async function withFallback(remoteCall, fallbackValue) {
 
 async function loginApi(payload) {
   return withFallback(
-    () => request("/api/user/login", {
+    () => request("/api/users/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
@@ -169,33 +169,59 @@ async function loginApi(payload) {
     {
       userId: payload.role === "student" ? 101 : 1,
       role: payload.role,
-      studentId: payload.role === "student" ? "S001" : "",
+      studentId: payload.role === "student" ? (inferStudentIdFromText(payload.username) || "S0101") : "",
       displayName: payload.username || (payload.role === "student" ? "示例同学" : "示例管理员")
     }
   );
 }
 
 async function getDashboardOverview() {
-  return withFallback(() => request("/api/dashboard/overview"), demoStore.overview);
+  return withFallback(async () => {
+    const data = await request("/api/dashboard/overview");
+    return {
+      totalSales: Number(data.totalSales || 0),
+      orderCount: Number(data.orderCount || 0),
+      studentCount: Number(data.studentCount || 0),
+      avgAmount: Number(data.avgAmount || 0),
+      topDish: data.topDish || demoStore.overview.topDish,
+      peakPeriod: data.peakPeriod || demoStore.overview.peakPeriod,
+      satisfaction: Number(data.satisfaction || demoStore.overview.satisfaction)
+    };
+  }, demoStore.overview);
 }
 
 async function getBusinessDashboard() {
-  return withFallback(() => request("/api/dashboard/business"), demoStore.businessDashboard);
+  return withFallback(async () => {
+    return await request("/api/dashboard/business");
+  }, demoStore.businessDashboard);
 }
 
 async function getTodayRecommend(filters = {}) {
-  const query = new URLSearchParams(filters).toString();
-  return withFallback(
-    () => request(`/api/recommend/today${query ? `?${query}` : ""}`),
-    demoStore.recommendations
-  );
+  const params = new URLSearchParams({
+    studentId: filters.studentId || "S0101",
+    topN: String(filters.topN || 6)
+  });
+  return withFallback(async () => {
+    const data = await request(`/api/recommend?${params.toString()}`);
+    const recommendations = Array.isArray(data.recommendations) ? data.recommendations : [];
+    return recommendations.map((item, index) => ({
+      dishName: item.dish_name || item.dishName || `推荐菜品 ${index + 1}`,
+      price: Number(item.price || 0),
+      score: Number(item.score || 0),
+      scene: filters.mealTime || "智能推荐",
+      canteen: filters.canteen || "待后端补充",
+      windowName: item.window_name || item.windowName || "待后端补充",
+      tags: [filters.taste || "口味匹配", `Top ${index + 1}`],
+      reason: item.reason || "符合当前推荐规则"
+    }));
+  }, demoStore.recommendations);
 }
 
-async function getPersonalReport(studentId = "S001") {
+async function getPersonalReport(studentId = "S0101") {
   return withFallback(() => request(`/api/analysis/personal-report?studentId=${encodeURIComponent(studentId)}`), demoStore.personalReport);
 }
 
-async function getBudgetHealth(studentId = "S001") {
+async function getBudgetHealth(studentId = "S0101") {
   return withFallback(() => request(`/api/analysis/budget-health?studentId=${encodeURIComponent(studentId)}`), demoStore.budgetHealth);
 }
 
@@ -208,39 +234,106 @@ async function getTimeAnalysis() {
 }
 
 async function getAssociationAnalysis() {
-  return withFallback(() => request("/api/analysis/association-rules"), demoStore.associationRules);
+  return withFallback(async () => {
+    const data = await request("/api/analysis/association");
+    return Array.isArray(data.rules) ? data.rules.map((item) => ({
+      antecedent: item.antecedent,
+      consequent: item.consequent,
+      support: Number(item.support || 0),
+      confidence: Number(item.confidence || 0),
+      lift: Number(item.lift || 0)
+    })) : [];
+  }, demoStore.associationRules);
 }
 
-async function getUserClusters() {
-  return withFallback(() => request("/api/analysis/user-cluster"), demoStore.userClusters);
+async function getUserClusters(studentId = "S0101", nClusters = 4) {
+  return withFallback(async () => {
+    const data = await request(`/api/analysis/user-cluster?studentId=${encodeURIComponent(studentId)}&nClusters=${encodeURIComponent(nClusters)}`);
+    if (Array.isArray(data)) {
+      return { studentId, currentCluster: null, clusters: data };
+    }
+    return {
+      studentId: data.student_id || studentId,
+      currentCluster: data.current_cluster,
+      clusters: Array.isArray(data.clusters) ? data.clusters : []
+    };
+  }, { studentId, currentCluster: null, clusters: demoStore.userClusters });
+}
+
+async function getAllStudents() {
+  return withFallback(async () => {
+    return await request("/api/users");
+  }, [
+    {
+      studentId: "S0101",
+      totalSpend: 648.5,
+      orderCount: 52,
+      avgOrder: 12.47,
+      favoriteCanteen: "二食堂",
+      favoriteCategory: "主食",
+      lastOrderTime: "2026-04-06 18:26",
+      avgRating: 4.35
+    }
+  ]);
 }
 
 async function getSalesPrediction(dishName = "黄焖鸡米饭", days = 7) {
   return withFallback(
-    () => request(`/api/prediction/sales?dishName=${encodeURIComponent(dishName)}&days=${encodeURIComponent(days)}`),
+    async () => {
+      const data = await request(`/api/prediction/sales?dishName=${encodeURIComponent(dishName)}&days=${encodeURIComponent(days)}`);
+      const series = Array.isArray(data.series) ? data.series : [];
+      const normalizedSeries = series.map((item) => ({
+        date: item.date,
+        dishName: item.dish_name || item.dishName || dishName,
+        predictSales: Number(item.predict_sales || item.predictSales || 0),
+        suggestedQuantity: Number(item.suggested_quantity || item.suggestedQuantity || 0),
+        riskLevel: item.risk_level || item.riskLevel || "normal",
+        suggestion: item.suggestion || "keep stable"
+      }));
+      const salesValues = normalizedSeries.map((item) => item.predictSales);
+      return {
+        dishName: data.dish_name || dishName,
+        predictDate: normalizedSeries[0]?.date || "",
+        days: normalizedSeries,
+        riskLevel: normalizedSeries.find((item) => item.riskLevel === "high") ? "high" : (normalizedSeries[0]?.riskLevel || "normal"),
+        suggestion: normalizedSeries[0]?.suggestion || "keep stable",
+        maxSales: salesValues.length ? Math.max(...salesValues) : 0,
+        minSales: salesValues.length ? Math.min(...salesValues) : 0
+      };
+    },
     {
       ...demoStore.salesPrediction,
       dishName,
-      days: demoStore.salesPrediction.days.slice(0, days)
+      days: demoStore.salesPrediction.days.slice(0, days),
+      maxSales: Math.max(...demoStore.salesPrediction.days.slice(0, days).map((item) => item.predictSales)),
+      minSales: Math.min(...demoStore.salesPrediction.days.slice(0, days).map((item) => item.predictSales))
     }
   );
 }
 
-async function getPreparationSuggestion() {
-  return withFallback(() => request("/api/prediction/preparation-suggestion"), demoStore.preparationSuggestion);
+async function getPreparationSuggestion(dishName = "黄焖鸡米饭", days = 7) {
+  return withFallback(async () => {
+    return await request(`/api/prediction/preparation-suggestion?dishName=${encodeURIComponent(dishName)}&days=${encodeURIComponent(days)}`);
+  }, demoStore.preparationSuggestion);
 }
 
 async function submitFeedback(payload) {
+  const javaPayload = {
+    studentId: payload.studentId,
+    dishName: payload.dishName,
+    score: Number(payload.score || payload.tasteScore || 5),
+    comment: payload.comment || ""
+  };
   return withFallback(
-    () => request("/api/feedback/add", {
+    () => request("/api/feedback", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(javaPayload)
     }),
     {
       success: true,
       submittedAt: new Date().toLocaleString("zh-CN"),
-      echo: payload
+      echo: javaPayload
     }
   );
 }

@@ -24,6 +24,13 @@
     </header>
 
     <section class="page-grid">
+      <section class="panel span-12">
+        <div class="highlight-block">
+          <h3>当前聚类说明</h3>
+          <p id="clusterHeadline">正在根据真实消费数据生成群体画像。</p>
+        </div>
+      </section>
+
       <section class="panel span-5">
         <div class="panel-header">
           <div>
@@ -51,12 +58,25 @@
   <script src="../js/charts.js"></script>
   <script>
     (async () => {
-      const rows = await getUserClusters();
+      const result = await getUserClusters("S0101");
+      const rows = result.clusters || [];
       renderLegendList("clusterLegend", rows.map((item) => ({ name: item.cluster, value: item.ratio })), "name", "value", (value) => `${value}%`);
+      const topCluster = rows.find((item) => item.clusterCode === result.currentCluster) || rows[0];
+      if (topCluster) {
+        byId("clusterHeadline").textContent = `当前样例学生会落入“${topCluster.cluster}”等群体之一，画像数据已根据真实消费特征实时生成。`;
+      }
       renderInfoCards("clusterCards", rows.map((item) => ({
-        title: item.cluster,
+        title: `${item.cluster}${item.clusterCode === result.currentCluster ? " · 当前学生所在群体" : ""}`,
         description: item.profile,
-        extra: `<p class="panel-subtitle">策略：${item.strategy}</p>`
+        extra: `
+          <div class="tag-list">
+            <span class="tag">占比 ${item.ratio}%</span>
+            <span class="tag">主时段 ${item.dominantPeriod || "暂无"}</span>
+            <span class="tag">客单价 ${item.avgTicket || 0} 元</span>
+            <span class="tag">月均 ${item.avgOrderCount || 0} 单</span>
+          </div>
+          <p class="panel-subtitle">策略：${item.strategy}</p>
+        `
       })));
     })();
   </script>

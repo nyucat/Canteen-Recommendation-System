@@ -62,7 +62,7 @@
   <script src="../js/charts.js"></script>
   <script>
     (async () => {
-      const data = await getPersonalReport("S001");
+      const data = await getPersonalReport(getCurrentStudentId());
       renderMetricGrid("reportMetrics", [
         { label: "本月消费", value: formatCurrency(data.monthlySpend), note: `共下单 ${data.monthlyOrders} 次` },
         { label: "平均客单价", value: formatCurrency(data.avgOrder), note: "整体较稳定" },

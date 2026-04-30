@@ -1,10 +1,13 @@
 document.addEventListener("DOMContentLoaded", async () => {
+  if (!enforceRouteAccess()) return;
+  applyRoleNavigation();
   mountUserGreeting("studentGreeting", "欢迎来到学生端");
+  const studentId = getCurrentStudentId();
 
   const [recommendations, report, budget] = await Promise.all([
-    getTodayRecommend({ studentId: "S001", mealTime: "午餐", budget: 15 }),
-    getPersonalReport("S001"),
-    getBudgetHealth("S001")
+    getTodayRecommend({ studentId, mealTime: "午餐", budget: 15 }),
+    getPersonalReport(studentId),
+    getBudgetHealth(studentId)
   ]);
 
   renderMetricGrid("studentMetrics", [

@@ -36,7 +36,7 @@ async function login() {
 
 function fillDemoAccount(role) {
   const mapping = {
-    student: { username: "student001", password: "123456" },
+    student: { username: "student0101", password: "123456" },
     admin: { username: "admin001", password: "123456" },
     manager: { username: "manager001", password: "123456" }
   };

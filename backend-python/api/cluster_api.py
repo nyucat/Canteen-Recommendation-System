@@ -5,7 +5,7 @@ from pathlib import Path
 from fastapi import APIRouter
 
 from src.data_preprocess import ensure_processed
-from src.user_cluster import cluster_users
+from src.user_cluster import build_cluster_profiles, cluster_users
 
 router = APIRouter()
 
@@ -26,3 +26,10 @@ def user_cluster(student_id: str, n_clusters: int = 4):
     if row.empty:
         return {"student_id": student_id, "cluster": None}
     return {"student_id": student_id, "cluster": int(row.iloc[0]["cluster"])}
+
+
+@router.get("/profile")
+def user_cluster_profile(student_id: str = "S0101", n_clusters: int = 4):
+    df = ensure_processed(RAW, PROCESSED)
+    result = build_cluster_profiles(df, n_clusters=n_clusters, student_id=student_id)
+    return result

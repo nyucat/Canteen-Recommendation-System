@@ -70,7 +70,80 @@
         </div>
         <div id="adminInsights"></div>
       </section>
+
+      <section class="panel span-12">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">学生信息总览</h2>
+            <p class="panel-subtitle">管理员账号可查看全体学生的消费概览、偏好食堂、偏好品类和最近消费时间。</p>
+          </div>
+        </div>
+        <div id="studentAdminMetrics"></div>
+        <div class="form-grid" style="margin-top:18px;">
+          <div class="field">
+            <label for="studentSearchInput">按学生编号搜索</label>
+            <input id="studentSearchInput" type="text" placeholder="例如 S0101">
+          </div>
+          <div class="field">
+            <label for="studentCanteenFilter">按常去食堂筛选</label>
+            <select id="studentCanteenFilter">
+              <option value="">全部食堂</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="studentCategoryFilter">按偏好品类筛选</label>
+            <select id="studentCategoryFilter">
+              <option value="">全部品类</option>
+            </select>
+          </div>
+        </div>
+        <p id="studentFilterStatus" class="status"></p>
+        <div id="studentAdminTable" style="margin-top:18px;"></div>
+      </section>
     </section>
+  </div>
+
+  <div id="studentDetailModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-topbar">
+        <div>
+          <h2 id="studentDetailTitle" class="panel-title">学生详情</h2>
+          <p id="studentDetailSubtitle" class="panel-subtitle">查看学生的消费报告、预算健康和聚类画像。</p>
+        </div>
+        <button id="studentDetailClose" class="modal-close" type="button">×</button>
+      </div>
+      <p id="studentDetailStatus" class="status"></p>
+      <div id="studentDetailMetrics"></div>
+      <div class="page-grid" style="margin-top:18px;">
+        <section class="panel span-6">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">消费报告摘要</h3>
+              <p class="panel-subtitle">快速查看该学生的消费结构与偏好。</p>
+            </div>
+          </div>
+          <div id="studentReportInfo"></div>
+        </section>
+        <section class="panel span-6">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">预算与健康摘要</h3>
+              <p class="panel-subtitle">查看预算执行、饮食结构与健康建议。</p>
+            </div>
+          </div>
+          <div id="studentBudgetInfo"></div>
+        </section>
+        <section class="panel span-12">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">聚类画像</h3>
+              <p class="panel-subtitle">高亮当前学生所属群体，并展示对应运营策略。</p>
+            </div>
+          </div>
+          <div id="studentClusterCards"></div>
+        </section>
+      </div>
+    </div>
   </div>
 
   <script src="./js/common.js"></script>

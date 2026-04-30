@@ -38,6 +38,130 @@ function clearSession() {
   localStorage.removeItem("canteen-user");
 }
 
+function inferStudentIdFromText(value) {
+  const text = String(value || "").trim();
+  if (!text) return "";
+  const direct = text.match(/^S\d{4}$/i);
+  if (direct) {
+    return direct[0].toUpperCase();
+  }
+  const suffix = text.match(/(\d{4})$/);
+  if (suffix) {
+    return `S${suffix[1]}`;
+  }
+  return "";
+}
+
+function getCurrentStudentId(fallback = "S0101") {
+  const session = loadSession();
+  const fromSession = inferStudentIdFromText(session?.studentId || session?.username || "");
+  return fromSession || fallback;
+}
+
+function fillStudentIdInput(inputId, fallback = "S0101") {
+  const el = byId(inputId);
+  if (!el) return;
+  if (!el.value || /^S0*1$/i.test(el.value.trim())) {
+    el.value = getCurrentStudentId(fallback);
+  }
+}
+
+function getCurrentRole() {
+  return loadSession()?.role || "";
+}
+
+function isPrivilegedRole(role = getCurrentRole()) {
+  return role === "admin" || role === "manager";
+}
+
+function getRouteScope(pathname = window.location.pathname) {
+  const page = pathname.split("/").pop() || "index.html";
+  const studentOnly = new Set([
+    "student.html",
+    "today-recommend.html",
+    "personal-report.html",
+    "budget-health.html",
+    "dish-feedback.html",
+  ]);
+  const adminOnly = new Set([
+    "admin.html",
+    "dashboard.html",
+    "business-dashboard.html",
+    "dish-analysis.html",
+    "time-analysis.html",
+    "association-analysis.html",
+    "user-cluster.html",
+    "sales-prediction.html",
+    "preparation-suggestion.html",
+  ]);
+  if (studentOnly.has(page)) return "student";
+  if (adminOnly.has(page)) return "admin";
+  return "public";
+}
+
+function enforceRouteAccess() {
+  const scope = getRouteScope();
+  const role = getCurrentRole();
+  const prefix = pageBasePrefix();
+  if (scope === "public") return true;
+
+  if (!role) {
+    window.location.href = `${prefix}login.html`;
+    return false;
+  }
+
+  if (scope === "student" && role !== "student") {
+    window.location.href = isPrivilegedRole(role) ? `${prefix}admin.html` : `${prefix}login.html`;
+    return false;
+  }
+
+  if (scope === "admin" && !isPrivilegedRole(role)) {
+    window.location.href = `${prefix}student.html`;
+    return false;
+  }
+  return true;
+}
+
+function pageBasePrefix(pathname = window.location.pathname) {
+  return pathname.includes("/pages/") ? "../" : "./";
+}
+
+function applyRoleNavigation() {
+  const role = getCurrentRole();
+  const prefix = pageBasePrefix();
+  qsa("a.nav-link, a.chip-link").forEach((link) => {
+    const href = link.getAttribute("href") || "";
+    if (!href) return;
+    const target = href.split("/").pop();
+    const targetScope = getRouteScope(target);
+    if (role === "student" && targetScope === "admin") {
+      link.style.display = "none";
+    }
+    if (isPrivilegedRole(role) && targetScope === "student") {
+      link.style.display = "none";
+    }
+  });
+
+  const logoutLinks = qsa("[data-action='logout']");
+  logoutLinks.forEach((link) => link.addEventListener("click", (event) => {
+    event.preventDefault();
+    logout();
+  }));
+
+  const switchLinks = qsa("[data-action='home-by-role']");
+  switchLinks.forEach((link) => {
+    if (role === "student") link.setAttribute("href", `${prefix}student.html`);
+    if (isPrivilegedRole(role)) link.setAttribute("href", `${prefix}admin.html`);
+  });
+}
+
+if (typeof window !== "undefined") {
+  const accessAllowed = enforceRouteAccess();
+  if (accessAllowed) {
+    applyRoleNavigation();
+  }
+}
+
 function setStatus(targetId, message, type = "default") {
   const el = byId(targetId);
   if (!el) return;

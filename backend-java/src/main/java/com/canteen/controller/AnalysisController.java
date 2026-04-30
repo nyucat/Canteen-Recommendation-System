@@ -1,8 +1,7 @@
 package com.canteen.controller;
 
 import com.canteen.dto.ApiResult;
-import com.canteen.service.PythonApiService;
-import java.util.Map;
+import com.canteen.service.AnalysisService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -11,10 +10,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/analysis")
 public class AnalysisController {
-    private final PythonApiService pythonApiService;
+    private final AnalysisService analysisService;
 
-    public AnalysisController(PythonApiService pythonApiService) {
-        this.pythonApiService = pythonApiService;
+    public AnalysisController(AnalysisService analysisService) {
+        this.analysisService = analysisService;
     }
 
     @GetMapping("/association")
@@ -23,8 +22,7 @@ public class AnalysisController {
             @RequestParam(defaultValue = "0.10") Double minConfidence,
             @RequestParam(defaultValue = "1.00") Double minLift) {
         try {
-            Map<String, Object> result = pythonApiService.association(minSupport, minConfidence, minLift);
-            return ApiResult.success(result);
+            return ApiResult.success(mapOf("rules", analysisService.association(minSupport, minConfidence, minLift)));
         } catch (Exception ex) {
             return ApiResult.fail("python association call failed: " + ex.getMessage());
         }
@@ -35,10 +33,48 @@ public class AnalysisController {
             @RequestParam String studentId,
             @RequestParam(defaultValue = "4") Integer nClusters) {
         try {
-            Map<String, Object> result = pythonApiService.clusterUser(studentId, nClusters);
-            return ApiResult.success(result);
+            java.util.Map<String, Object> profile = analysisService.userCluster(studentId, nClusters);
+            return ApiResult.success(mapOf(
+                    "student_id", studentId,
+                    "cluster", profile.get("current_cluster")
+            ));
         } catch (Exception ex) {
             return ApiResult.fail("python cluster call failed: " + ex.getMessage());
         }
+    }
+
+    @GetMapping("/personal-report")
+    public ApiResult<Object> personalReport(@RequestParam(defaultValue = "S0101") String studentId) {
+        return ApiResult.success(analysisService.personalReport(studentId));
+    }
+
+    @GetMapping("/budget-health")
+    public ApiResult<Object> budgetHealth(@RequestParam(defaultValue = "S0101") String studentId) {
+        return ApiResult.success(analysisService.budgetHealth(studentId));
+    }
+
+    @GetMapping("/dish-analysis")
+    public ApiResult<Object> dishAnalysis() {
+        return ApiResult.success(analysisService.dishAnalysis());
+    }
+
+    @GetMapping("/time-analysis")
+    public ApiResult<Object> timeAnalysis() {
+        return ApiResult.success(analysisService.timeAnalysis());
+    }
+
+    @GetMapping("/user-cluster")
+    public ApiResult<Object> userCluster(
+            @RequestParam(defaultValue = "S0101") String studentId,
+            @RequestParam(defaultValue = "4") Integer nClusters) {
+        return ApiResult.success(analysisService.userCluster(studentId, nClusters));
+    }
+
+    private java.util.Map<String, Object> mapOf(Object... kv) {
+        java.util.Map<String, Object> map = new java.util.LinkedHashMap<>();
+        for (int i = 0; i < kv.length - 1; i += 2) {
+            map.put(String.valueOf(kv[i]), kv[i + 1]);
+        }
+        return map;
     }
 }

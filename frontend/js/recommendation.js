@@ -1,9 +1,10 @@
 async function initTodayRecommendPage() {
+  fillStudentIdInput("studentId");
   byId("recommendButton").addEventListener("click", async () => {
     try {
       setStatus("recommendStatus", "正在生成今日推荐...");
       const filters = {
-        studentId: byId("studentId").value.trim() || "S001",
+        studentId: byId("studentId").value.trim() || getCurrentStudentId(),
         budget: byId("budget").value,
         taste: byId("taste").value,
         mealTime: byId("mealTime").value,

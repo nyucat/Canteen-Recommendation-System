@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 from pathlib import Path
 
@@ -6,7 +6,15 @@ from fastapi import APIRouter
 
 from src.association_rules import mine_association_rules
 from src.data_preprocess import ensure_processed
-from src.descriptive_analysis import dashboard_overview
+from src.descriptive_analysis import (
+    budget_health,
+    business_dashboard,
+    dashboard_overview,
+    dish_analysis,
+    personal_report,
+    student_directory,
+    time_analysis,
+)
 
 router = APIRouter()
 
@@ -20,6 +28,42 @@ OUT_RULES = BASE / "data" / "output" / "association_rules.csv"
 def overview():
     df = ensure_processed(RAW, PROCESSED)
     return dashboard_overview(df)
+
+
+@router.get("/business")
+def business():
+    df = ensure_processed(RAW, PROCESSED)
+    return business_dashboard(df)
+
+
+@router.get("/personal-report")
+def report(student_id: str):
+    df = ensure_processed(RAW, PROCESSED)
+    return personal_report(df, student_id)
+
+
+@router.get("/budget-health")
+def health(student_id: str):
+    df = ensure_processed(RAW, PROCESSED)
+    return budget_health(df, student_id)
+
+
+@router.get("/dish-analysis")
+def dishes():
+    df = ensure_processed(RAW, PROCESSED)
+    return dish_analysis(df)
+
+
+@router.get("/time-analysis")
+def time():
+    df = ensure_processed(RAW, PROCESSED)
+    return time_analysis(df)
+
+
+@router.get("/student-directory")
+def students():
+    df = ensure_processed(RAW, PROCESSED)
+    return student_directory(df)
 
 
 @router.get("/association")

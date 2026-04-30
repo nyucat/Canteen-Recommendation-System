@@ -1,7 +1,8 @@
 async function initFeedbackPage() {
+  fillStudentIdInput("fbStudentId");
   byId("feedbackButton").addEventListener("click", async () => {
     const payload = {
-      studentId: byId("fbStudentId").value.trim() || "S001",
+      studentId: byId("fbStudentId").value.trim() || getCurrentStudentId(),
       dishId: 12,
       dishName: byId("fbDishName").value.trim() || "黄焖鸡米饭",
       tasteScore: Number(byId("fbTaste").value || 5),

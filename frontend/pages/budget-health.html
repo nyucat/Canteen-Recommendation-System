@@ -63,7 +63,7 @@
   <script src="../js/api.js"></script>
   <script>
     (async () => {
-      const data = await getBudgetHealth("S001");
+      const data = await getBudgetHealth(getCurrentStudentId());
       renderMetricGrid("budgetMetrics", [
         { label: "本月预算", value: formatCurrency(data.budget), note: "可按月调整" },
         { label: "已消费", value: formatCurrency(data.spent), note: `预算剩余 ${formatCurrency(data.budget - data.spent)}` },
